@@ -1,5 +1,6 @@
 import app from './index.ts';
-const port = process.env.PORT || 8080;
+import {config} from './config/config.ts'
+const port = config || 8080;
 
 
 app.listen(port,()=>{
