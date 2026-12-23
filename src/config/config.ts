@@ -5,7 +5,8 @@ const dbURL = process.env.MONGODB_URL;
 
 const _config ={
   port : process.env.port,
-  dbURL
+  dbURL,
+  env: process.env.NODE_ENV 
 }
 
 
