@@ -4,6 +4,8 @@ import type { Request, Response, NextFunction } from "express";
 import { config } from "./config/config.ts";
 import globalerror from "./middlewares/globalerrorhandler.ts";
 import userRouter from "./users/userRouter.ts";
+import bookRouter from "./books/booksRouter.ts";
+
 const app =  express();
 app.use(express.json())
 
@@ -12,6 +14,7 @@ app.get('/',(req,res,next)=>{
 })
 
 app.use('/api/users',userRouter)
+app.use('/api/books',bookRouter)
 
 app.use(globalerror)
 

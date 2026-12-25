@@ -1,4 +1,3 @@
-import Express from "express";
 import type { Request, Response, NextFunction } from "express";
 import globalerror from "../middlewares/globalerrorhandler.ts";
 import CreateHttpError from "http-errors";
