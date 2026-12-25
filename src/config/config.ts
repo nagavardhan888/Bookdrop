@@ -1,14 +1,11 @@
 import {config as conf} from 'dotenv'
 conf();
 
-const dbURL = process.env.MONGODB_URL;
-
 const _config ={
   port : process.env.port,
-  dbURL,
-  env: process.env.NODE_ENV 
+  dbURL:process.env.MONGODB_URL,
+  env: process.env.NODE_ENV ,
+  JWT_SECRET:process.env.JWT_SECRET
 }
-
-
 
 export const config = Object.freeze(_config)

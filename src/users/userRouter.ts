@@ -1,6 +1,5 @@
 import express from 'express';
 import { register } from './userController.ts'
-import { getDefaultAutoSelectFamily } from 'node:net';
 
 const userRouter = express.Router();
 

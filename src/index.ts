@@ -10,6 +10,7 @@ app.use(express.json())
 app.get('/',(req,res,next)=>{
     res.send("welcome to the rest api")
 })
+
 app.use('/api/users',userRouter)
 
 app.use(globalerror)
