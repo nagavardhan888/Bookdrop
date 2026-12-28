@@ -1,5 +1,5 @@
 import express from "express";
-import { createBook } from "./booksController.ts";
+import { createBook,updateBook,getBooks,getBookById,deleteBook } from "./booksController.ts";
 import multer from "multer";
 import path from "node:path";
 import accessToken from '../middlewares/authenticate.ts'
@@ -17,6 +17,41 @@ bookRouter.post(
     { name: "file", maxCount: 1 },
   ]),
   createBook,
+);
+
+bookRouter.patch(
+  "/updateBook/:id",accessToken,
+  upload.fields([
+    { name: "coverImage", maxCount: 1 },
+    { name: "file", maxCount: 1 },
+  ]),
+  updateBook,
+);
+
+bookRouter.get(
+  "/",accessToken,
+  upload.fields([
+    { name: "coverImage", maxCount: 1 },
+    { name: "file", maxCount: 1 },
+  ]),
+  getBooks,
+);
+bookRouter.get(
+  "/:id",accessToken,
+  upload.fields([
+    { name: "coverImage", maxCount: 1 },
+    { name: "file", maxCount: 1 },
+  ]),
+  getBookById,
+);
+
+bookRouter.delete(
+  "/:id",accessToken,
+  upload.fields([
+    { name: "coverImage", maxCount: 1 },
+    { name: "file", maxCount: 1 },
+  ]),
+  deleteBook,
 );
 
 export default bookRouter;
