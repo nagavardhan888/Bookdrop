@@ -5,8 +5,11 @@ import { config } from "./config/config.ts";
 import globalerror from "./middlewares/globalerrorhandler.ts";
 import userRouter from "./users/userRouter.ts";
 import bookRouter from "./books/booksRouter.ts";
-
+import cors from 'cors'
 const app =  express();
+app.use(cors({
+    origin:config.CLIENT_URL
+}))
 app.use(express.json())
 
 app.get('/',(req,res,next)=>{
