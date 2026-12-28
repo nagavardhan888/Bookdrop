@@ -1,8 +1,8 @@
 import express from "express";
-import { createBook } from "./booksControllet.ts";
+import { createBook } from "./booksController.ts";
 import multer from "multer";
 import path from "node:path";
-
+import accessToken from '../middlewares/authenticate.ts'
 const bookRouter = express.Router();
 
 const upload = multer({
@@ -11,7 +11,7 @@ const upload = multer({
 });
 
 bookRouter.post(
-  "/createBook",
+  "/createBook",accessToken,
   upload.fields([
     { name: "coverImage", maxCount: 1 },
     { name: "file", maxCount: 1 },
